@@ -1,0 +1,6 @@
+using System.CodeDom.Compiler;
+
+namespace Nobel.RayenWebReferencePruebas;
+
+[GeneratedCode("System.Web.Services", "2.0.50727.9031")]
+public delegate void NotificarRechazoOrdenCompletedEventHandler(object sender, NotificarRechazoOrdenCompletedEventArgs e);

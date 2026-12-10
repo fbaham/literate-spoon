@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="$this.Icon" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj0yLjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABNTeXN0
+ZW0uRHJhd2luZy5JY29uAgAAAAhJY29uRGF0YQhJY29uU2l6ZQcEAhNTeXN0ZW0uRHJhd2luZy5T
+aXplAgAAAAIAAAAJAwAAAAX8////E1N5c3RlbS5EcmF3aW5nLlNpemUCAAAABXdpZHRoBmhlaWdo
+dAAACAgCAAAAAAAAAAAAAAAPAwAAAH4FAAACAAABAAEAEBAAAAEACABoBQAAFgAAACgAAAAQAAAA
+IAAAAAEACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAghMHAJIlDACYLQgAjCATAJszGQCo
+MgAAsjoAAJs5JgCLNDQAkTY0AL1GBgC3RAkAsEcTALxVGwC+WR0Ap0UiAKFAKACwSSIAtlUnALhT
+IgCmUD0AsVs8ALplOgDFUAsA2V4BAMRSEwDFVRYAzWIWAONnAADgaQwA/34AAOh5HgDHXSMAxWMg
+AMplIQDMbCUAy2YvAMNpKwDPbikA33wrANJ2NQDWfTsAkUFBAJpGRACfUlEApVRFAKRbWQCsYVQA
+tG1ZALxxUQCmY2MArWhkAKttbQCvc3MA/4QAAP+GBgD/iAAA/4UOAP+NCgD/ixAA/5UXAOaEKgD/
+lSYA/5oiAOeJNwDuiDEA75E4AP+cMQD/nzgA/6Q8APCVRgD0n0sA+qRNAP+tSwD/rFQA9qtcAP+u
+WQD/tFYA/7dgAP+9bAD/u3MA/714AP/FfQDHk4gAxpeVAMebmwDVqpwA37GTANmxpADXtbEA/8uA
+AP/IhAD/yIgA/8uOAP/MlQD/zJkA/9WfAP/YqADmyLkA/9y2AP/iuwDewsAA6NDFAP/nxQD/7NUA
+8OLeAP/v3gDw5eUA9+/sAP/67QD//fIAAAAAACYvAABAUAAAWnAAAHSQAACOsAAAqc8AAMLwAADR
+/xEA2P8xAN7/UQDj/3EA6f+RAO//sQD2/9EA////AAAAAAAvJgAAUEEAAHBbAACQdAAAsI4AAM+p
+AADwwwAA/9IRAP/YMQD/3VEA/+RxAP/qkQD/8LEA//bRAP///wAAAAAALxQAAFAiAABwMAAAkD4A
+ALBNAADPWwAA8GkAAP95EQD/ijEA/51RAP+vcQD/wZEA/9KxAP/l0QD///8AAAAAAC8DAABQBAAA
+cAYAAJAJAACwCgAAzwwAAPAOAAD/IBIA/z4xAP9cUQD/enEA/5eRAP+2sQD/1NEA////AAAAAAAv
+AA4AUAAXAHAAIQCQACsAsAA2AM8AQADwAEkA/xFaAP8xcAD/UYYA/3GcAP+RsgD/scgA/9HfAP//
+/wAAAAAALwAgAFAANgBwAEwAkABiALAAeADPAI4A8ACkAP8RswD/Mb4A/1HHAP9x0QD/kdwA/7Hl
+AP/R8AD///8AAAAAACwALwBLAFAAaQBwAIcAkAClALAAxADPAOEA8ADwEf8A8jH/APRR/wD2cf8A
+95H/APmx/wD70f8A////AAAAAAAbAC8ALQBQAD8AcABSAJAAYwCwAHYAzwCIAPAAmRH/AKYx/wC0
+Uf8AwnH/AM+R/wDcsf8A69H/AP///wAAAAAACAAvAA4AUAAVAHAAGwCQACEAsAAmAM8ALADwAD4R
+/wBYMf8AcVH/AIxx/wCmkf8Av7H/ANrR/wD///8AVAUIWgAAbSwECmoAAAAAABBJRxFmAFYSTiUJ
+bAAAAAATRkZCEWpVIUZGDittAAAAFD8/PyAVLxs/Pz8aLQAAAA48Ojo6HgEYPDo6PAszAAAONx8f
+Hx8ZHR8fHx8fBzUADzs7Ozg4Ozw8PDw3NzcGNg9ARURERERFRUVFRDw5OQIiRk1LS0tLS0tLS0tL
+PR8CIkpSUlJSUFBRUVFRUUQGNiNPYF5fXShBXl5eYE8MNQAkUWRkYT4DJ2JiZFMYNAAAJFxrZUMX
+MSloaWEcMAAAACdibkgPalcqb2gkLm0AAAAkTUwiZwBZI1sqFWwAAAAAWCImYwAAbTINFmoAAAAA
+AAwfAAAEDwAAAAcAAAAHAAAAAwAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAMAAAAHAAAABwAA
+BA8AAAwfAAAL</value></data></root>

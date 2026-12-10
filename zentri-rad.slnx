@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/legacy/">
+    <Project Path="legacy/Neolab2.0_src/Neolab 2.0.csproj" />
+  </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/Backend/">
     <Project Path="src/Backend/ZentriRad.Api/ZentriRad.Api.csproj" />
