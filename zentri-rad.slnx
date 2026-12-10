@@ -10,6 +10,7 @@
     <Project Path="src/Backend/ZentriRad.Infrastructure/ZentriRad.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/src/Frontend/">
+    <Project Path="src/Frontend/AliquaLab/AliquaLab.csproj" Id="f3ca3297-7459-4037-b6ce-c9938f31eb12" />
     <Project Path="src/Frontend/ZentriRad.WebUI/ZentriRad.WebUI.Client/ZentriRad.WebUI.Client.csproj" />
     <Project Path="src/Frontend/ZentriRad.WebUI/ZentriRad.WebUI/ZentriRad.WebUI.csproj" />
   </Folder>
