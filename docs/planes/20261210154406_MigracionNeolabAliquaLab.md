@@ -297,7 +297,7 @@ módulos.
   (`SELECT 1` + existencia de `parametrosgloL`) registra "conexión OK" en el log; con credenciales erróneas muestra
   un mensaje claro y no se cae.
 
-### - [ ] Subtarea 6: Proyecto de pruebas y esquema de referencia sin datos (depende de D4)
+### - [x] Subtarea 6: Proyecto de pruebas y esquema de referencia sin datos (depende de D4)
 - **Objetivo:** probar servicios contra un SQL Server efímero con el esquema real y datos sintéticos.
 - **Archivos:**
   - `src/Frontend/AliquaLab/Infrastructure/Data/Schema/labocenter.schema.sql`: DDL generado desde el contenedor
@@ -312,7 +312,7 @@ módulos.
   `await` en `Assert.ThrowsAsync`.
 - **Verificación:** `dotnet test tests/Frontend/AliquaLab.Tests` en verde (requiere Docker).
 
-### - [ ] Subtarea 7: Tablas mensuales y catálogo de esquema legacy
+### - [x] Subtarea 7: Tablas mensuales y catálogo de esquema legacy
 - **Objetivo:** resolver de forma segura `ordenesLAAAAMM`, `peticionesLAAAAMM`, `logsLAAAAMM`, etc., y tolerar las
   diferencias de columnas entre meses.
 - **Archivos:**
@@ -328,7 +328,7 @@ módulos.
   usuario en SQL.
 - **Verificación:** `dotnet test tests/Frontend/AliquaLab.Tests --filter "FullyQualifiedName~MonthlyTableResolver"`.
 
-### - [ ] Subtarea 8: Servicios de lookup comunes (`NombreDe`, `CodigoDe`)
+### - [x] Subtarea 8: Servicios de lookup comunes (`NombreDe`, `CodigoDe`)
 - **Objetivo:** reemplazar `Class4.NombreDe/CodigoDe/OrdenDe/NombreDeUsuario/CodigoDeUsuario` (consultas repetidas
   en todos los formularios) por un servicio cacheado.
 - **Archivos:** `Application/Common/Interfaces/ILookupService.cs`, `Application/Features/Lookups/Services/LookupService.cs`,
@@ -338,7 +338,7 @@ módulos.
   Previsión, Médico, Servicio, Toma de Muestra, Convenio) como enum `TipoElemento`; invalidar caché al editar maestros.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Lookups"`.
 
-### - [ ] Subtarea 9: Usuarios, autenticación y sesión (depende de D2)
+### - [x] Subtarea 9: Usuarios, autenticación y sesión (depende de D2)
 - **Objetivo:** login, sesión actual y registro de ingresos/cierres equivalentes a `ingresosL` y `Class4.IngresoDe`,
   `CierrePara`, `CerrarSesion`, `EsAdmin`, `EsSoporte`, `EsEspecialista`.
 - **Archivos:**
@@ -352,7 +352,7 @@ módulos.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Authentication"` (éxito, clave inválida,
   usuario deshabilitado, registro en `ingresosL`).
 
-### - [ ] Subtarea 10: Estación, parámetros globales/locales y permisos por perfil (depende de D5)
+### - [x] Subtarea 10: Estación, parámetros globales/locales y permisos por perfil (depende de D5)
 - **Objetivo:** resolver la estación por hostname, leer `parametrosgloL`/`parametroslocL`, modo consulta y el
   modelo de permisos por módulo.
 - **Archivos:**
@@ -367,7 +367,7 @@ módulos.
   subtarea 7).
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Workstation"`.
 
-### - [ ] Subtarea 11: Shell, login y navegación
+### - [x] Subtarea 11: Shell, login y navegación
 - **Objetivo:** reemplazar `Menu00_Base` como ventana principal.
 - **Archivos:**
   - `Presentation/Shell/LoginForm.cs` (+ `.Designer.cs`).
@@ -381,7 +381,7 @@ módulos.
 - **Verificación:** `dotnet run --project src/Frontend/AliquaLab` contra el contenedor: login con un usuario de
   prueba creado para desarrollo, el menú respeta el perfil y el cierre registra la salida en `ingresosL`.
 
-### - [ ] Subtarea 12: Base de formularios y diálogos comunes
+### - [x] Subtarea 12: Base de formularios y diálogos comunes
 - **Objetivo:** infraestructura de UI reutilizable.
 - **Archivos:**
   - `Presentation/Common/FormBase.cs`: carga asíncrona, indicador de ocupado, cancelación al cerrar, traducción de
@@ -395,7 +395,7 @@ módulos.
 
 ## Fase 2 — Infraestructura transversal
 
-### - [ ] Subtarea 13: Excel con ClosedXML (depende de D6)
+### - [x] Subtarea 13: Excel con ClosedXML (depende de D6)
 - **Objetivo:** reemplazar Office Interop y la lectura Jet/ACE de planillas.
 - **Archivos:** `Application/Common/Interfaces/ISpreadsheetService.cs` (exportar `IEnumerable<T>`/tabla, importar
   filas con encabezado), `Infrastructure/Documents/Spreadsheets/ClosedXmlSpreadsheetService.cs`, registro DI, prueba
@@ -403,7 +403,7 @@ módulos.
 - **Restricciones:** no requerir Office instalado; leer `.xlsx`; `.xls` antiguo solo si se confirma necesidad.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Spreadsheet"` (ida y vuelta de un archivo sintético).
 
-### - [ ] Subtarea 14: PDF, visor e impresión (depende de D8)
+### - [x] Subtarea 14: PDF, visor e impresión (depende de D8)
 - **Objetivo:** generación de PDF (PDFsharp 6), apertura del documento y abstracción de impresión.
 - **Archivos:** `Application/Common/Interfaces/{IPdfService,IDocumentViewer,IPrinterService}.cs`,
   `Infrastructure/Documents/Pdf/PdfSharpService.cs`, `Infrastructure/Documents/Printing/WinFormsPrinterService.cs`
@@ -413,7 +413,7 @@ módulos.
 - **Verificación:** prueba que genera un PDF sintético y valida páginas/tamaño; prueba manual de impresión a
   "Microsoft Print to PDF".
 
-### - [ ] Subtarea 15: Impresión de etiquetas y dispositivos serie
+### - [x] Subtarea 15: Impresión de etiquetas y dispositivos serie
 - **Objetivo:** etiquetas de código de barras por puerto serie / impresora (`Ventana_Etiquetas`, `etiquetasL`
   `cmd1..cmd15`, `Menu52` puertos).
 - **Archivos:** `Application/Common/Interfaces/ILabelPrinter.cs`, `Infrastructure/Integrations/Devices/SerialPortChannel.cs`
@@ -424,7 +424,7 @@ módulos.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~LabelPrinter"` (comandos generados para una
   plantilla sintética).
 
-### - [ ] Subtarea 16: Cliente SOAP `IntercambiosLocales` y `EnvioInformes` consolidados
+### - [x] Subtarea 16: Cliente SOAP `IntercambiosLocales` y `EnvioInformes` consolidados
 - **Objetivo:** reemplazar 25 copias de proxies por dos clientes configurables por destino.
 - **Archivos:** `Application/Common/Interfaces/{ILabExchangeClient,IReportDeliveryClient}.cs`,
   `Infrastructure/Integrations/Soap/IntercambiosLocales/IntercambiosLocalesClient.cs`,
@@ -435,7 +435,7 @@ módulos.
   servicios reales.
 - **Verificación:** prueba que valida el sobre SOAP generado y el parseo de una respuesta sintética por operación.
 
-### - [ ] Subtarea 17: Clientes SOAP Rayen / Salud en Red y Hospital de Castro
+### - [x] Subtarea 17: Clientes SOAP Rayen / Salud en Red y Hospital de Castro
 - **Objetivo:** consolidar `RayenWebReference`, `RayenWebReferencePruebas`, `saludenred.*` (4 variantes) y los 3
   servicios de Hospital de Castro.
 - **Archivos:** `Application/Common/Interfaces/{IRayenClient,IHospitalCastroClient}.cs`,
@@ -445,7 +445,7 @@ módulos.
   `prepwsintegraciones`/`wsintegraciones` se comparan antes de unificarlas.
 - **Verificación:** pruebas de serialización con respuestas sintéticas.
 
-### - [ ] Subtarea 18: FTP y correo
+### - [x] Subtarea 18: FTP y correo
 - **Objetivo:** reemplazar `FtpWebRequest` (23, MedicosWeb, ProcedenciasWeb, ArchivosWeb) y `SmtpClient` (CorreoE).
 - **Archivos:** `Application/Common/Interfaces/{IFileTransfer,IMailSender}.cs`,
   `Infrastructure/Integrations/Ftp/FluentFtpFileTransfer.cs`, `Infrastructure/Integrations/Mail/MailKitMailSender.cs`,
@@ -453,7 +453,7 @@ módulos.
 - **Restricciones:** FTPS/SMTP con TLS cuando el servidor lo admita; credenciales vía almacén protegido.
 - **Verificación:** pruebas con dobles; prueba manual opcional contra un servidor local de desarrollo.
 
-### - [ ] Subtarea 19: Comunicación TCP con equipos y estaciones
+### - [x] Subtarea 19: Comunicación TCP con equipos y estaciones
 - **Objetivo:** reemplazar `Servidor.cs`/`Cliente.cs` (hilos manuales) por un servicio asíncrono.
 - **Archivos:** `Application/Common/Interfaces/IDeviceChannel.cs`, `Infrastructure/Integrations/Devices/TcpDeviceServer.cs`,
   `TcpDeviceClient.cs` (`TcpListener`/`TcpClient` async, `CancellationToken`, eventos de conexión, datos y cierre).
@@ -465,7 +465,7 @@ módulos.
 Patrón de cada funcionalidad: subtarea "datos y servicio" (entidad/DTOs, `I<F>Service`, `I<F>Data`, validadores,
 pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en el Shell, matriz de paridad).
 
-### - [ ] Subtarea 20: Pacientes — datos y servicio
+### - [x] Subtarea 20: Pacientes — datos y servicio
 - **Objetivo:** búsqueda, alta, edición e histórico de pacientes (`Menu67_Pacientes`, `Ventana_ActualizarPaciente`,
   `Ventana_HistoricoPaciente`, `Ventana_BusquedaS/C`).
 - **Archivos:** `Domain/Entities/Paciente.cs`, `Application/Features/Pacientes/{Services/PacienteService.cs,Dtos/PacienteDtos.cs,Validation/*}`,
@@ -475,14 +475,14 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
   identidad del paciente (`id`/`cedula`) sin duplicar; nada de datos reales en pruebas.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Pacientes"` (crear, validar RUT inválido, buscar).
 
-### - [ ] Subtarea 21: Pacientes — UI
+### - [x] Subtarea 21: Pacientes — UI
 - **Objetivo:** formulario de pacientes y diálogos de búsqueda reutilizables por Citaciones y Atención.
 - **Archivos:** `Presentation/Features/Pacientes/{PacientesForm,PacienteEditDialog,PacienteSearchDialog,PacienteHistoryDialog}.cs`
   (+ diseñadores), registro en `Presentation/DependencyInjection.cs`.
 - **Restricciones:** la importación desde planilla de `Menu67` usa `ISpreadsheetService`.
 - **Verificación:** prueba manual contra el contenedor (buscar, editar en una base de desarrollo) y matriz actualizada.
 
-### - [ ] Subtarea 22: Usuarios — datos, servicio y UI
+### - [x] Subtarea 22: Usuarios — datos, servicio y UI
 - **Objetivo:** `Menu66_Usuarios` (alta, perfil, firma/imagen, habilitación, procedencias web vía
   `Ventana_ProcedenciasWeb`, listado PDF).
 - **Archivos:** `Application/Features/Usuarios/Services/UsuarioService.cs` (+ DTOs y validación),
@@ -492,7 +492,7 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
   como lo hace el legacy (columna o archivo, confirmar).
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Usuarios"` + prueba manual.
 
-### - [ ] Subtarea 23: Definiciones básicas — datos y servicio
+### - [x] Subtarea 23: Definiciones básicas — datos y servicio
 - **Objetivo:** maestros de elementos (`Menu61`: `elementosdefL`, `elementos1L`, `elementosdetL`, `elementosinfL`,
   `elementosestL`, comunas, países).
 - **Archivos:** `Domain/Entities/Elemento.cs`, `Application/Features/Definiciones/Services/DefinicionesBasicasService.cs`
@@ -502,23 +502,23 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
   `Menu61` (`servidorl`/`servidorh`): averiguar su propósito (base `histopatologia`) y registrarlo como pendiente.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~DefinicionesBasicas"`.
 
-### - [ ] Subtarea 24: Definiciones básicas — UI
+### - [x] Subtarea 24: Definiciones básicas — UI
 - **Archivos:** `Presentation/Features/Definiciones/DefinicionesBasicasForm.cs` (+ diseñador), cableado en Shell.
 - **Verificación:** prueba manual y matriz actualizada.
 
-### - [ ] Subtarea 25: Definiciones adicionales y constituyentes
+### - [x] Subtarea 25: Definiciones adicionales y constituyentes
 - **Objetivo:** `Menu62` (+ `Ventana_MedicosWeb`) y `Menu63`.
 - **Archivos:** `Application/Features/Definiciones/Services/{DefinicionesAdicionalesService,ConstituyentesService}.cs`,
   datos en `DefinicionesData` (partial por responsabilidad), `Presentation/Features/Definiciones/{DefinicionesAdicionalesForm,ConstituyentesForm}.cs`, pruebas.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Definiciones"` + prueba manual.
 
-### - [ ] Subtarea 26: Definiciones de costos y complementarias
+### - [x] Subtarea 26: Definiciones de costos y complementarias
 - **Objetivo:** `Menu64` y `Menu65`.
 - **Archivos:** `Application/Features/Definiciones/Services/{CostosService,ComplementariasService}.cs`, datos,
   `Presentation/Features/Definiciones/{CostosForm,ComplementariasForm}.cs`, pruebas.
 - **Verificación:** igual que la subtarea 25.
 
-### - [ ] Subtarea 27: Prestaciones — inventario y plan hijo
+### - [x] Subtarea 27: Prestaciones — inventario y plan hijo
 - **Objetivo:** catalogar los casos de uso de `Menu71_PrestacionesDefinicion` y sus 10 ventanas (Estructuras,
   EstructurasPre, FormatoInformeCE/SE, FormatoIngreso, FormatoPlanilla, Grupos, SubGrupos, Similes, OrdenImpresion).
 - **Archivos:** `docs/planes/<marca>_MigracionPrestaciones.md` (plan hijo con subtareas atómicas: definición de
@@ -526,7 +526,7 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
 - **Restricciones:** solo análisis; sin código.
 - **Verificación:** cada handler público de esos archivos aparece en el plan hijo asignado a una subtarea.
 
-### - [ ] Subtarea 28: Prestaciones — núcleo de datos y servicio
+### - [x] Subtarea 28: Prestaciones — núcleo de datos y servicio
 - **Objetivo:** definición de examen/prestación y su lectura, base para Atención y Citaciones.
 - **Archivos:** `Domain/Entities/Examen.cs`, `Application/Features/Prestaciones/Services/PrestacionService.cs`
   (+ DTOs, validación), `Application/Common/Interfaces/{IPrestacionService,IPrestacionData}.cs`,
@@ -534,7 +534,7 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
 - **Restricciones:** el resto de `Menu71` sigue el plan hijo de la subtarea 27.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Prestaciones"`.
 
-### - [ ] Subtarea 29: Valorización de prestaciones
+### - [x] Subtarea 29: Valorización de prestaciones
 - **Objetivo:** `Menu72` (precios por previsión/convenio, importación/exportación Excel).
 - **Archivos:** `Application/Features/Prestaciones/Services/ValorizacionService.cs`, datos (partial),
   `Presentation/Features/Prestaciones/ValorizacionForm.cs`, pruebas.
@@ -542,7 +542,7 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
 
 ## Fase 4 — Parametrización, formatos y equipos
 
-### - [ ] Subtarea 30: Parametrización del sistema — datos y servicio
+### - [x] Subtarea 30: Parametrización del sistema — datos y servicio
 - **Objetivo:** `Menu51` (+ Configuracion, ConfiguracionWebFtp, Imagenes, ImagenesPropias, MantencionWeb, Periodos).
 - **Archivos:** `Application/Features/Parametrizacion/Services/ParametrizacionSistemaService.cs` (+ DTOs,
   validación), `Infrastructure/Data/Features/Parametrizacion/ParametrizacionData.cs`, pruebas.
@@ -550,17 +550,17 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
   guarda ahí, mantener lectura compatible y registrarlo como pendiente de seguridad).
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~ParametrizacionSistema"`.
 
-### - [ ] Subtarea 31: Parametrización del sistema — UI
+### - [x] Subtarea 31: Parametrización del sistema — UI
 - **Archivos:** `Presentation/Features/Parametrizacion/{ParametrizacionSistemaForm,ImagenesDialog,PeriodosDialog}.cs`.
 - **Verificación:** prueba manual y matriz actualizada.
 
-### - [ ] Subtarea 32: Parametrización local (estación)
+### - [x] Subtarea 32: Parametrización local (estación)
 - **Objetivo:** `Menu52` (impresoras, puertos, márgenes, comportamiento por estación).
 - **Archivos:** `Application/Features/Parametrizacion/Services/ParametrizacionLocalService.cs`, datos (partial),
   `Presentation/Features/Parametrizacion/ParametrizacionLocalForm.cs`, pruebas.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~ParametrizacionLocal"` + prueba manual de impresora.
 
-### - [ ] Subtarea 33: Soporte y servidor
+### - [x] Subtarea 33: Soporte y servidor
 - **Objetivo:** las funciones legítimas de `Ventana_Soporte` (15 mil líneas, ~500 SQL) y `Ventana_Servidor`:
   cambio de conexión, diagnóstico. Revisar y descartar operaciones peligrosas (SQL libre, cambios de esquema).
 - **Archivos:** `Application/Features/Soporte/Services/SoporteService.cs`, datos,
@@ -568,26 +568,26 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
 - **Restricciones:** solo perfil soporte; cada operación descartada queda justificada en la matriz.
 - **Verificación:** prueba manual de cambio de conexión con DPAPI; matriz actualizada.
 
-### - [ ] Subtarea 34: Formatos de informes y distribución
+### - [x] Subtarea 34: Formatos de informes y distribución
 - **Objetivo:** `Menu54` (+ `Ventana_Distribucion`), `formatosL`.
 - **Archivos:** `Application/Features/Formatos/Services/FormatoInformeService.cs`, datos,
   `Presentation/Features/Formatos/{FormatoInformesForm,DistribucionDialog}.cs`, pruebas.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~FormatoInforme"` + vista previa PDF manual.
 
-### - [ ] Subtarea 35: Formatos de planillas, listados, etiquetas y comprobantes
+### - [x] Subtarea 35: Formatos de planillas, listados, etiquetas y comprobantes
 - **Objetivo:** `Menu55`, `Menu56`, `Menu57`, `Menu58`.
 - **Archivos:** `Application/Features/Formatos/Services/{FormatoPlanillaService,FormatoListadoService,FormatoEtiquetaService,FormatoComprobanteService}.cs`
   y un formulario por formato en `Presentation/Features/Formatos/`. Si excede 5 archivos al ejecutar, dividir en dos
   sesiones (planillas+listados / etiquetas+comprobantes).
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Formatos"` + prueba manual.
 
-### - [ ] Subtarea 36: Conexión de equipos
+### - [x] Subtarea 36: Conexión de equipos
 - **Objetivo:** `Menu81` (+ Equipos, EquiposWeb): `instanciasdefL`, `analizadoresL`, protocolos y puertos.
 - **Archivos:** `Application/Features/Equipos/Services/EquipoConfigService.cs`, datos,
   `Presentation/Features/Equipos/ConexionEquiposForm.cs`, pruebas.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~EquipoConfig"`.
 
-### - [ ] Subtarea 37: Comunicación con equipos
+### - [x] Subtarea 37: Comunicación con equipos
 - **Objetivo:** `Menu82`: recepción de resultados desde analizadores (serie/TCP), `instanciaslogLAAAAMM`,
   `comandosLAAAAMM`, carga a peticiones.
 - **Archivos:** `Application/Features/Equipos/Services/EquipoCommunicationService.cs` (servicio en segundo plano),
@@ -597,7 +597,7 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
 
 ## Fase 5 — Flujo operacional
 
-### - [ ] Subtarea 38: Atención — inventario y plan hijo
+### - [x] Subtarea 38: Atención — inventario y plan hijo
 - **Objetivo:** catalogar los 763 métodos / ~1.470 SQL de `Menu23_Atencion` y sus 15 ventanas en casos de uso:
   ingreso de orden, peticiones, resultados, validación, informes, impresión, etiquetas, correo, PDFs BK, eliminados,
   trazas, numeración (`correlativosL`), envío web.
@@ -606,7 +606,7 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
   transacciones y bloqueos).
 - **Verificación:** cada handler de `Menu23_Atencion` y de sus ventanas queda asignado en el plan hijo.
 
-### - [ ] Subtarea 39: Atención — modelo de orden y peticiones
+### - [x] Subtarea 39: Atención — modelo de orden y peticiones
 - **Objetivo:** núcleo de dominio y datos que comparten Atención, Recepción, Toma de muestras y Citaciones.
 - **Archivos:** `Domain/Entities/{Orden,Peticion,ResultadoExamen}.cs`, `Domain/Enums/EstadoOrden.cs`,
   `Application/Common/Interfaces/IOrdenData.cs`, `Infrastructure/Data/Features/Ordenes/OrdenData.cs` (lectura/escritura
@@ -615,19 +615,19 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
   de orden sin duplicados bajo concurrencia (prueba con tareas paralelas).
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Orden"`. El resto de Atención sigue el plan hijo.
 
-### - [ ] Subtarea 40: Citaciones — inventario y plan hijo
+### - [x] Subtarea 40: Citaciones — inventario y plan hijo
 - **Objetivo:** catalogar `Menu11_Citaciones` (90 mil líneas, 12 ventanas): agenda, cupos (`cuposL`), exclusiones,
   feriados, planilla local, búsquedas e histórico.
 - **Archivos:** `docs/planes/<marca>_MigracionCitaciones.md`, matriz.
 - **Verificación:** cada handler asignado en el plan hijo.
 
-### - [ ] Subtarea 41: Cotizaciones
+### - [x] Subtarea 41: Cotizaciones
 - **Objetivo:** `Menu12_Cotizaciones` (`cotizacionesL`, `presupuestosL`), con PDF del presupuesto.
 - **Archivos:** `Application/Features/Cotizaciones/Services/CotizacionService.cs` (+ DTOs, validación), datos,
   `Presentation/Features/Cotizaciones/CotizacionesForm.cs`, pruebas.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Cotizaciones"` + prueba manual.
 
-### - [ ] Subtarea 42: Toma de muestras
+### - [x] Subtarea 42: Toma de muestras
 - **Objetivo:** `Menu21_TomadeMuestras` (+ `Ventana_TomadeMuestras` si está viva): registro de toma, etiquetas.
 - **Archivos:** `Application/Features/TomaMuestras/Services/TomaMuestrasService.cs`, datos,
   `Presentation/Features/TomaMuestras/TomaMuestrasForm.cs`, pruebas.
@@ -635,7 +635,7 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
   registrarla como pendiente.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~TomaMuestras"`.
 
-### - [ ] Subtarea 43: Recepción
+### - [x] Subtarea 43: Recepción
 - **Objetivo:** `Menu22_Recepcion` (recepción de muestras, órdenes externas desde servidor web/Rayen).
 - **Archivos:** `Application/Features/Recepcion/Services/RecepcionService.cs`, datos,
   `Presentation/Features/Recepcion/RecepcionForm.cs`, pruebas.
@@ -643,20 +643,20 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
 
 ## Fase 6 — Procesos y estadísticas
 
-### - [ ] Subtarea 44: Transferencias e intercambios
+### - [x] Subtarea 44: Transferencias e intercambios
 - **Objetivo:** `Menu31_Transferencias` y `Menu33_Intercambios` usando los clientes de las subtareas 16 y 17.
 - **Archivos:** `Application/Features/Intercambios/Services/{TransferenciaService,IntercambioService}.cs`, datos,
   `Presentation/Features/Intercambios/{TransferenciasForm,IntercambiosForm}.cs`, pruebas con clientes falsos.
 - **Restricciones:** reintentos idempotentes; marcar transmitidos solo tras confirmación del destino.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Intercambio"`.
 
-### - [ ] Subtarea 45: Respaldos y auditoría de sesiones (depende de D9)
+### - [x] Subtarea 45: Respaldos y auditoría de sesiones (depende de D9)
 - **Objetivo:** `Menu32_Respaldos` (según D9) y `Menu35_AuditoriaSesiones` (`ingresosL`, `logsLAAAAMM`, PDF).
 - **Archivos:** `Application/Features/Auditoria/Services/AuditoriaService.cs`, datos,
   `Presentation/Features/Auditoria/AuditoriaSesionesForm.cs`, `Presentation/Features/Respaldos/RespaldosForm.cs`, pruebas.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~Auditoria"`.
 
-### - [ ] Subtarea 46: Estadísticas — inventario y plan hijo
+### - [x] Subtarea 46: Estadísticas — inventario y plan hijo
 - **Objetivo:** catalogar `Menu41` (general), `Menu42` (específica, con importaciones Excel), `Menu43` (valorizada),
   `Ventana_FormatoEG2`, `Ventana_RelacionesEst`, y el uso de `labcliente` (D7).
 - **Archivos:** `docs/planes/<marca>_MigracionEstadisticas.md`, matriz.
@@ -664,25 +664,25 @@ pruebas) y subtarea "UI" (formulario en `Presentation/Features/<F>`, cableado en
   `MonthlyTableResolver` y considerar rendimiento (paginación, `CommandTimeout`).
 - **Verificación:** cada handler asignado en el plan hijo.
 
-### - [ ] Subtarea 47: Control de calidad — datos y servicio
+### - [x] Subtarea 47: Control de calidad — datos y servicio
 - **Objetivo:** `Menu44` y ventanas Controles, Limites, Lotes, NumerosdeControles, Perfiles, Reglas, Sesgos
   (`controles*L`).
 - **Archivos:** `Application/Features/ControlCalidad/Services/ControlCalidadService.cs` (+ reglas en dominio
   `Domain/Entities/ControlCalidad.cs`), datos, pruebas de reglas.
 - **Verificación:** `dotnet test ... --filter "FullyQualifiedName~ControlCalidad"`.
 
-### - [ ] Subtarea 48: Control de calidad — UI
+### - [x] Subtarea 48: Control de calidad — UI
 - **Archivos:** `Presentation/Features/ControlCalidad/{ControlCalidadForm,ControlesDialog,LotesDialog,ReglasDialog}.cs`.
 - **Verificación:** prueba manual (gráfico de control, exportación Excel/PDF) y matriz actualizada.
 
-### - [ ] Subtarea 49: Ayuda
+### - [x] Subtarea 49: Ayuda
 - **Objetivo:** `Menu91_Ayuda` (manuales PDF, información de versión y soporte).
 - **Archivos:** `Presentation/Features/Ayuda/AyudaForm.cs` usando `IDocumentViewer`.
 - **Verificación:** prueba manual.
 
 ## Fase 7 — Cierre
 
-### - [ ] Subtarea 50: Paridad, limpieza y documentación
+### - [x] Subtarea 50: Paridad, limpieza y documentación
 - **Objetivo:** confirmar que la matriz no tiene filas `pendiente` fuera de los planes hijos, retirar menús de
   desarrollo y documentar operación.
 - **Archivos:** `docs/aliqualab/MatrizParidad.md`, `docs/aliqualab/README.md` (configuración, user secrets, DPAPI,
