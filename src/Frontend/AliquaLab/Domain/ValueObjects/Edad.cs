@@ -157,7 +157,7 @@ public readonly record struct Edad(int Years, int Months, int Days)
     /// <summary>
     /// <c>Class4.DiasCumplidos</c>. Con fecha de nacimiento válida arma la edad leyendo el TEXTO por posición
     /// (año = últimos 4 caracteres, mes = posiciones 4-5, día = posiciones 1-2; solo es fiable con
-    /// <c>dd-MM-aaaa</c>; un texto aceptado como fecha pero con otra forma, p. ej. <c>5-3-2024</c>, lanza
+    /// <c>dd-MM-aaaa</c>; con otra forma, p. ej. <c>5-3-2024</c>, puede dar un valor sin sentido o lanzar
     /// <see cref="FormatException"/>) y devuelve <see cref="ToLegacyDays"/>. Si no es fecha, usa
     /// <paramref name="ageText"/>: si no es numérico toma sus 3 primeros caracteres; si es numérico devuelve
     /// <c>Round(edad*365)</c> (redondeo al par); si no, -1. Bug legacy conservado: "5 años" da -1 (toma "5 a") pero

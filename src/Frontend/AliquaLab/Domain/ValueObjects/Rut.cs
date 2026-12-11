@@ -114,8 +114,8 @@ public readonly record struct Rut
     /// <summary>
     /// <c>Class4.DigitoVerificador</c>. Espera el texto <c>NN.NNN.NNN</c> (10 caracteres, con puntos en las
     /// posiciones 3 y 7; lo que haya después se ignora). Pondera las posiciones 10, 9, 8, 6, 5, 4, 2, 1 con
-    /// 2..7, 2, 3 (módulo 11). Una posición inexistente cuenta como 0; "11" da "0" y "10" da "K".
-    /// Entrada vacía o nula, o un carácter no numérico en una posición leída, devuelve vacío.
+    /// 2..7, 2, 3 (módulo 11); "11" da "0" y "10" da "K". Entrada vacía o nula, un texto de menos de 10
+    /// caracteres o un carácter no numérico en una posición leída devuelve vacío.
     /// </summary>
     public static string CalculateCheckDigit(string? formatted)
     {
@@ -143,15 +143,13 @@ public readonly record struct Rut
 
             string character = LegacyText.Mid(formatted, position, 1);
 
-            if (character.Length == 1 && !LegacyText.IsAsciiDigit(character[0]))
+            if (character.Length == 0 || !LegacyText.IsAsciiDigit(character[0]))
             {
-                // Legacy: Conversions.ToInteger lanza y el catch devuelve vacío.
+                // Legacy: Conversions.ToInteger lanza (también con "") y el catch devuelve vacío.
                 return string.Empty;
             }
 
-            int value = character.Length == 0 ? 0 : character[0] - '0';
-
-            sum += value * weight;
+            sum += (character[0] - '0') * weight;
             weight++;
 
             if (weight == 8)
@@ -237,8 +235,9 @@ public readonly record struct Rut
 
     /// <summary>
     /// <c>Class4.SoloNumeros</c>: concatena los dígitos de las posiciones 1..(largo-2) (excluye el dígito verificador
-    /// y el guion) y los convierte a entero; vacío o sin dígitos da 0. Un valor mayor que <see cref="int.MaxValue"/>
-    /// lanza <see cref="OverflowException"/>, como el legacy.
+    /// y el guion) y los convierte a entero; una entrada vacía o nula da 0. Si no queda ningún dígito lanza
+    /// <see cref="FormatException"/> y un valor mayor que <see cref="int.MaxValue"/> lanza
+    /// <see cref="OverflowException"/>, como el legacy.
     /// </summary>
     public static int ExtractNumber(string? text)
     {
@@ -257,6 +256,12 @@ public readonly record struct Rut
             {
                 builder.Append(c);
             }
+        }
+
+        if (builder.Length == 0)
+        {
+            // Legacy: Conversions.ToInteger("") lanza y SoloNumeros no lo captura.
+            throw new FormatException("El texto no contiene dígitos que extraer.");
         }
 
         return LegacyText.ToInteger(builder.ToString());

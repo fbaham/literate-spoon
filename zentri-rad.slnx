@@ -19,6 +19,7 @@
     <Project Path="tests/Backend/ZentriRad.Application.FunctionalTests/ZentriRad.Application.FunctionalTests.csproj" />
   </Folder>
   <Folder Name="/tests/Frontend/">
+    <Project Path="tests/Frontend/AliquaLab.Tests/AliquaLab.Tests.csproj" />
     <Project Path="tests/Frontend/ZentriRad.WebUI.Tests/ZentriRad.WebUI.Tests.csproj" />
   </Folder>
   <Project Path="zentri-rad.AppHost/zentri-rad.AppHost.csproj" />

@@ -16,13 +16,19 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
     <PackageReference Include="Dapper" Version="2.1.100" />
+    <PackageReference Include="FluentFTP" Version="55.1.0" />
     <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="MailKit" Version="5.1.0" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+    <!-- Versión exacta: PDFsharp 6.5.0 cambia a AGPL-3.0. No subir sin revisar la licencia. -->
+    <PackageReference Include="PDFsharp-GDI" Version="[6.2.4]" />
     <PackageReference Include="Serilog.Extensions.Hosting" Version="11.0.1" />
     <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
+    <PackageReference Include="System.IO.Ports" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

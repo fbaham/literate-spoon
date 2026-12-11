@@ -67,7 +67,7 @@ internal static class LegacyText
 
     /// <summary>
     /// <c>Conversions.ToInteger(string)</c> acotado: vacío o nulo es 0; un entero con signo opcional
-    /// se convierte; cualquier otra cosa lanza <see cref="FormatException"/> (el legacy lanza
+    /// (antes o después, como admite VB: "5-" es -5) se convierte; cualquier otra cosa lanza <see cref="FormatException"/> (el legacy lanza
     /// <c>InvalidCastException</c>) y un valor fuera de rango lanza <see cref="OverflowException"/>.
     /// </summary>
     public static int ToInteger(string? text)
@@ -77,7 +77,7 @@ internal static class LegacyText
             return 0;
         }
 
-        return int.Parse(text, NumberStyles.Integer, CultureInfo.InvariantCulture);
+        return int.Parse(text, NumberStyles.Integer | NumberStyles.AllowTrailingSign, CultureInfo.InvariantCulture);
     }
 
     /// <summary>

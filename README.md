@@ -47,3 +47,17 @@ dotnet test tests/Frontend/ZentriRad.WebUI.Tests
 ```
 
 La documentación de la API está en `docs/api`; bitácoras en `docs/bitacora`.
+
+## AliquaLab (escritorio)
+
+Migración de Neolab 2.0 a una aplicación Windows Forms en `src/Frontend/AliquaLab`, con pruebas en
+`tests/Frontend/AliquaLab.Tests` (requieren Docker). No se compila con `zentri-rad.slnx` por el proyecto legacy
+(`ResGen.exe`); usa:
+
+```powershell
+dotnet build src/Frontend/AliquaLab/AliquaLab.csproj
+dotnet test tests/Frontend/AliquaLab.Tests
+```
+
+La cadena `ConnectionStrings:LabDb` va en user secrets o en la variable `ConnectionStrings__LabDb`, nunca en archivos. Configuración,
+advertencias y estado por módulo: `docs/aliqualab/README.md`; paridad con el legacy: `docs/aliqualab/MatrizParidad.md`.

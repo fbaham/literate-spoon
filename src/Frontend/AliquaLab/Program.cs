@@ -2,7 +2,10 @@
 using AliquaLab.Infrastructure;
 using AliquaLab.Infrastructure.Configuration;
 using AliquaLab.Infrastructure.Data;
+using AliquaLab.Infrastructure.Documents;
 using AliquaLab.Presentation;
+using AliquaLab.Presentation.Common;
+using AliquaLab.Presentation.Shell;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -56,6 +59,9 @@ internal static class Program
 
             using var host = builder.Build();
 
+            // Documentos temporales: aquí se borran los que dejó una ejecución anterior; al liberar el host, los de esta.
+            host.Services.GetRequiredService<TemporaryDocumentStore>().DeleteOrphans();
+
             ApplicationConfiguration.Initialize();
 
             var startupError = CheckDatabase(host.Services);
@@ -66,8 +72,9 @@ internal static class Program
                 return 1;
             }
 
-            global::System.Windows.Forms.Application.Run(host.Services.GetRequiredService<Form1>());
-            return 0;        }
+            RunUserSessions(host.Services.GetRequiredService<IFormFactory>());
+            return 0;
+        }
         catch (Exception ex)
         {
             Log.Fatal(ex, "AliquaLab terminó por un error");
@@ -78,6 +85,29 @@ internal static class Program
         {
             Log.Information("AliquaLab finalizado");
             Log.CloseAndFlush();
+        }
+    }
+
+    /// <summary>Ingreso y menú principal; al cerrar sesión se vuelve a pedir el ingreso.</summary>
+    private static void RunUserSessions(IFormFactory forms)
+    {
+        while (true)
+        {
+            using (var login = forms.Create<LoginForm>())
+            {
+                if (login.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }
+            }
+
+            using var shell = forms.Create<ShellForm>();
+            global::System.Windows.Forms.Application.Run(shell);
+
+            if (!shell.SignOutRequested)
+            {
+                return;
+            }
         }
     }
 

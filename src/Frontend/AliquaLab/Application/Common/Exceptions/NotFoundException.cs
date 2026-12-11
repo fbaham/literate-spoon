@@ -3,7 +3,7 @@ namespace AliquaLab.Application.Common.Exceptions;
 public class NotFoundException : Exception
 {
     public NotFoundException()
-        : base()
+        : base("No se encontró el registro solicitado.")
     {
     }
 
